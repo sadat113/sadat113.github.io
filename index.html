@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Seyed Hadi — Computer Science student and software developer. Selected projects in Python, Flutter, TypeScript, automation and AI tooling.">
+  <meta property="og:title" content="Seyed Hadi — Developer Portfolio">
+  <meta property="og:description" content="A selection of software projects, experiments and engineering interests.">
+  <meta property="og:type" content="website">
+  <title>Seyed Hadi | Developer Portfolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d18;
+      --panel: rgba(17, 25, 43, .78);
+      --panel-strong: #11192b;
+      --line: rgba(164, 181, 212, .15);
+      --text: #edf2ff;
+      --muted: #9aa8c2;
+      --soft: #c7d2e8;
+      --cyan: #65e4dc;
+      --blue: #85a7ff;
+      --violet: #b89cff;
+      --green: #8ce0b1;
+      --shadow: 0 24px 80px rgba(0,0,0,.28);
+      --radius: 22px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(72, 107, 191, .19), transparent 34rem),
+        radial-gradient(ellipse at 88% 25%, rgba(88, 208, 198, .10), transparent 32rem),
+        linear-gradient(180deg, #090d18 0%, #0b1020 58%, #090d18 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .shell { width: min(var(--max), calc(100% - 42px)); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      border-bottom: 1px solid rgba(164,181,212,.10);
+      background: rgba(9,13,24,.78); backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 750; letter-spacing: -.03em; }
+    .brand-mark {
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+      color: #07121b; font-size: 15px; font-weight: 900;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      box-shadow: 0 7px 28px rgba(101,228,220,.18);
+    }
+    .nav-right, .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { color: var(--muted); font-size: 13px; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--text); }
+    .lang-toggle, .menu-toggle {
+      border: 1px solid var(--line); border-radius: 11px; padding: 8px 12px;
+      color: var(--soft); background: rgba(255,255,255,.035); cursor: pointer;
+    }
+    .menu-toggle { display: none; }
+    .hero { position: relative; padding: 94px 0 76px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(270px,.8fr); gap: 56px; align-items: center; }
+    .eyebrow { display: inline-flex; gap: 9px; align-items: center; color: var(--cyan); font-size: 12px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 5px rgba(140,224,177,.10); }
+    h1 { margin: 20px 0 18px; max-width: 760px; font-size: clamp(43px, 7vw, 78px); line-height: .99; letter-spacing: -.065em; }
+    .gradient-text { color: transparent; background: linear-gradient(100deg, var(--cyan), #9cb5ff 62%, var(--violet)); background-clip: text; -webkit-background-clip: text; }
+    .hero-copy { max-width: 650px; margin: 0; color: var(--muted); font-size: clamp(15px, 1.6vw, 18px); }
+    .hero-copy strong { color: var(--soft); font-weight: 650; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 46px; padding: 0 18px; border: 1px solid var(--line); border-radius: 13px; font-size: 13px; font-weight: 700; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+    .btn:hover { transform: translateY(-2px); border-color: rgba(101,228,220,.45); }
+    .btn-primary { color: #07121b; border-color: transparent; background: linear-gradient(100deg, var(--cyan), #a4b9ff); }
+    .btn-secondary { color: var(--soft); background: rgba(255,255,255,.035); }
+    .hero-visual { position: relative; min-height: 350px; display: grid; place-items: center; }
+    .orbit { position: absolute; width: min(100%, 350px); aspect-ratio: 1; border: 1px solid rgba(133,167,255,.17); border-radius: 50%; animation: rotate 32s linear infinite; }
+    .orbit::before, .orbit::after { content: ""; position: absolute; border: 1px solid rgba(101,228,220,.12); border-radius: 50%; inset: 28px; }
+    .orbit::after { inset: 62px; border-color: rgba(184,156,255,.13); }
+    .orbit-dot { position: absolute; top: 14%; left: 17%; width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 24px var(--cyan); }
+    .profile-card {
+      position: relative; width: min(100%, 286px); padding: 27px; border: 1px solid rgba(164,181,212,.2); border-radius: 25px;
+      background: linear-gradient(145deg, rgba(24,36,61,.93), rgba(12,19,34,.94)); box-shadow: var(--shadow);
+    }
+    .avatar { width: 66px; height: 66px; display: grid; place-items: center; border-radius: 20px; color: #07121b; font-size: 24px; font-weight: 900; background: linear-gradient(135deg, var(--cyan), var(--blue)); }
+    .profile-card h2 { margin: 18px 0 3px; font-size: 21px; letter-spacing: -.04em; }
+    .profile-card p { margin: 0; color: var(--muted); font-size: 12px; }
+    .mini-line { height: 1px; margin: 20px 0; background: var(--line); }
+    .mini-data { display: flex; justify-content: space-between; gap: 14px; color: var(--muted); font-size: 11px; }
+    .mini-data + .mini-data { margin-top: 10px; }
+    .mini-data strong { color: var(--soft); font-weight: 650; }
+    .float-chip { position: absolute; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; color: var(--soft); background: rgba(16,25,43,.88); box-shadow: var(--shadow); font-size: 11px; }
+    .chip-one { right: -2%; top: 15%; }
+    .chip-two { left: -5%; bottom: 16%; }
+    section { padding: 66px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 28px; }
+    .kicker { margin: 0 0 7px; color: var(--cyan); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h2.section-title { margin: 0; font-size: clamp(28px, 4vw, 42px); line-height: 1.1; letter-spacing: -.05em; }
+    .section-sub { max-width: 480px; margin: 0; color: var(--muted); font-size: 13px; }
+    .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; }
+    .panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); box-shadow: 0 12px 45px rgba(0,0,0,.10); }
+    .about-panel { padding: 28px; }
+    .about-panel p { margin: 0; color: var(--muted); font-size: 14px; }
+    .about-panel p + p { margin-top: 15px; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fact { padding: 20px; border: 1px solid var(--line); border-radius: 17px; background: rgba(255,255,255,.025); }
+    .fact-label { display: block; color: var(--muted); font-size: 11px; }
+    .fact-value { display: block; margin-top: 7px; color: var(--soft); font-size: 14px; font-weight: 700; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter { border: 1px solid var(--line); border-radius: 999px; padding: 8px 13px; color: var(--muted); background: transparent; cursor: pointer; font-size: 11px; }
+    .filter[aria-pressed="true"] { color: #07121b; border-color: transparent; background: var(--cyan); font-weight: 800; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .project-card { position: relative; display: flex; flex-direction: column; min-height: 260px; padding: 23px; overflow: hidden; transition: transform .22s ease, border-color .22s ease; }
+    .project-card:hover { transform: translateY(-4px); border-color: rgba(101,228,220,.35); }
+    .project-card[hidden] { display: none; }
+    .project-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .project-icon { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 13px; color: var(--cyan); background: rgba(101,228,220,.07); }
+    .status { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border-radius: 999px; color: #b9c6dd; background: rgba(164,181,212,.08); font-size: 10px; white-space: nowrap; }
+    .status::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); }
+    .project-card h3 { margin: 20px 0 8px; font-size: 19px; letter-spacing: -.035em; }
+    .project-card p { margin: 0; color: var(--muted); font-size: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 21px; }
+    .tag { padding: 5px 8px; border: 1px solid rgba(164,181,212,.12); border-radius: 7px; color: #b2bfd7; background: rgba(255,255,255,.025); font-size: 10px; }
+    .project-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; color: var(--cyan); font-size: 11px; font-weight: 750; }
+    .project-link.muted-link { color: var(--muted); cursor: default; }
+    .stack-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+    .stack-card { min-height: 112px; padding: 18px; }
+    .stack-card strong { display: block; margin-top: 10px; font-size: 13px; }
+    .stack-card span { color: var(--muted); font-size: 10px; }
+    .stack-symbol { color: var(--cyan); font-size: 20px; font-weight: 800; }
+    .focus-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 28px; }
+    .focus-item { display: flex; gap: 13px; align-items: flex-start; }
+    .focus-item + .focus-item { margin-top: 18px; }
+    .focus-icon { flex: 0 0 34px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; color: var(--cyan); background: rgba(101,228,220,.08); }
+    .focus-item strong { display: block; font-size: 13px; }
+    .focus-item span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .contact { padding-bottom: 86px; }
+    .contact-panel { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 25px; padding: 34px; overflow: hidden; border-color: rgba(101,228,220,.22); background: linear-gradient(115deg, rgba(27,55,75,.74), rgba(23,28,55,.84)); }
+    .contact-panel::after { content: ""; position: absolute; width: 240px; height: 240px; right: 12%; top: -160px; border: 1px solid rgba(101,228,220,.16); border-radius: 50%; box-shadow: 0 0 0 28px rgba(101,228,220,.025), 0 0 0 57px rgba(101,228,220,.02); }
+    .contact-panel h2 { margin: 0 0 8px; font-size: clamp(23px, 3vw, 34px); letter-spacing: -.045em; }
+    .contact-panel p { max-width: 510px; margin: 0; color: var(--muted); font-size: 13px; }
+    footer { padding: 25px 0 35px; border-top: 1px solid rgba(164,181,212,.10); color: var(--muted); font-size: 11px; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+    .footer-links { display: flex; gap: 17px; }
+    .footer-links a:hover { color: var(--text); }
+    [dir="rtl"] body { font-family: Tahoma, "Segoe UI", sans-serif; }
+    [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { letter-spacing: 0; }
+    [dir="rtl"] .eyebrow, [dir="rtl"] .kicker { letter-spacing: 0; }
+    [dir="rtl"] .project-link svg { transform: rotate(180deg); }
+    [dir="rtl"] .contact-panel::after { right: auto; left: 12%; }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+    @media (max-width: 820px) {
+      .hero { padding-top: 66px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero-visual { min-height: 310px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .stack-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .section-head { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 620px) {
+      .shell { width: min(var(--max), calc(100% - 28px)); }
+      .nav { min-height: 66px; }
+      .nav-links { display: none; position: absolute; top: 65px; left: 14px; right: 14px; padding: 17px; border: 1px solid var(--line); border-radius: 15px; background: #11192b; flex-direction: column; align-items: stretch; gap: 14px; }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: 14px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-right { gap: 8px; }
+      .hero { padding: 53px 0 45px; }
+      .hero-visual { min-height: 290px; }
+      .chip-one { right: 0; }
+      .chip-two { left: 0; }
+      section { padding: 48px 0; }
+      .project-grid { grid-template-columns: 1fr; }
+      .facts { grid-template-columns: 1fr 1fr; }
+      .focus-panel { grid-template-columns: 1fr; }
+      .contact-panel { align-items: flex-start; flex-direction: column; padding: 25px; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="#home" aria-label="Seyed Hadi home"><span class="brand-mark">SH</span><span>Seyed Hadi<span style="color:var(--cyan)">.</span></span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#projects" data-i18n="navProjects">Projects</a>
+        <a href="#stack" data-i18n="navStack">Tech stack</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+      <div class="nav-right">
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">فارسی</button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="shell hero-grid">
+        <div>
+          <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">Computer Science · Software Development</span></div>
+          <h1><span data-i18n="heroLine1">Building ideas</span><br><span class="gradient-text" data-i18n="heroLine2">into useful software.</span></h1>
+          <p class="hero-copy" data-i18n="heroCopy">I'm <strong>Seyed Hadi</strong>, a Computer Science student interested in software engineering, automation, AI-powered tools and building practical products. This is a snapshot of what I'm learning and creating.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects"><span data-i18n="exploreProjects">Explore projects</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn-secondary" href="https://github.com/sadat113" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.06 1.15a10.6 10.6 0 0 1 5.57 0c2.12-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.12 2.96.71.78 1.14 1.78 1.14 3.01 0 4.27-2.6 5.21-5.08 5.49.4.35.75 1.02.75 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg><span data-i18n="githubProfile">GitHub profile</span></a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Profile summary illustration">
+          <div class="orbit"><span class="orbit-dot"></span></div>
+          <div class="profile-card">
+            <div class="avatar">SH</div>
+            <h2>Seyed Hadi</h2>
+            <p data-i18n="profileRole">Computer Science Student · Developer</p>
+            <div class="mini-line"></div>
+            <div class="mini-data"><span data-i18n="basedOn">Based in</span><strong data-i18n="locationValue">Tehran, Iran</strong></div>
+            <div class="mini-data"><span data-i18n="githubHandle">GitHub</span><strong>@sadat113</strong></div>
+            <div class="mini-data"><span data-i18n="mainFocus">Main focus</span><strong data-i18n="focusValue">Building & learning</strong></div>
+          </div>
+          <span class="float-chip chip-one">Python · Flutter</span>
+          <span class="float-chip chip-two">AI · Automation · Systems</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="shell">
+        <div class="section-head">
+          <div><p class="kicker" data-i18n="aboutKicker">A little about me</p><h2 class="section-title" data-i18n="aboutTitle">Curious by nature. Practical by design.</h2></div>
+          <p class="section-sub" data-i18n="aboutSub">I enjoy understanding how systems work, then turning that understanding into small, useful and maintainable software.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel about-panel">
+            <p data-i18n="aboutP1">I'm an undergraduate Computer Science student exploring the connection between theory and real-world engineering. My interests include backend development, application architecture, automation, AI agents and networked systems.</p>
+            <p data-i18n="aboutP2">I learn by building: testing ideas, reading source code, improving designs and documenting what still needs verification. I value clear architecture, security-conscious defaults and honest project status over impressive claims.</p>
+          </div>
+          <div class="facts">
+            <div class="fact"><span class="fact-label" data-i18n="factStudy">Education</span><span class="fact-value" data-i18n="factStudyValue">BSc · Computer Science</span></div>
+            <div class="fact"><span class="fact-label" data-i18n="factRole">Role</span><span class="fact-value" data-i18n="factRoleValue">Student Developer</span></div>
+            <div class="fact"><span class="fact-label" data-i18n="factInterests">Interests</span><span class="fact-value" data-i18n="factInterestsValue">AI · Systems · Backend</span></div>
+            <div class="fact"><span class="fact-label" data-i18n="factApproach">Approach</span><span class="fact-value" data-i18n="factApproachValue">Build · Test · Improve</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="shell">
+        <div class="section-head">
+          <div><p class="kicker" data-i18n="projectsKicker">Selected work</p><h2 class="section-title" data-i18n="projectsTitle">Projects & experiments</h2></div>
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button class="filter" type="button" data-filter="all" aria-pressed="true" data-i18n="filterAll">All</button>
+            <button class="filter" type="button" data-filter="apps" aria-pressed="false" data-i18n="filterApps">Apps</button>
+            <button class="filter" type="button" data-filter="automation" aria-pressed="false" data-i18n="filterAutomation">Automation</button>
+            <button class="filter" type="button" data-filter="research" aria-pressed="false" data-i18n="filterResearch">R&D</button>
+          </div>
+        </div>
+        <div class="project-grid" id="projectGrid">
+          <article class="panel project-card" data-category="apps">
+            <div class="project-top"><span class="project-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5h14A2.5 2.5 0 0 1 21.5 7v8a2.5 2.5 0 0 1-2.5 2.5h-5l-4.5 3v-3H5A2.5 2.5 0 0 1 2.5 15V7A2.5 2.5 0 0 1 5 4.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="status" data-i18n="statusPrototype">Prototype</span></div>
+            <h3>SecretPlay</h3>
+            <p data-i18n="secretPlayDesc">A messaging-focused app prototype exploring ephemeral interactions, animated content and a relay-based backend architecture. Security and device behavior still require independent verification.</p>
+            <div class="tags"><span class="tag">Flutter</span><span class="tag">Android</span><span class="tag">Cloudflare</span><span class="tag">TypeScript</span></div>
+            <a class="project-link" href="https://github.com/sadat113/SecretPlay" target="_blank" rel="noopener noreferrer"><span data-i18n="viewRepository">View repository</span><span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="panel project-card" data-category="apps">
+            <div class="project-top"><span class="project-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5h16v10H4zM8 19h8M12 15.5V19M7 9h4m-4 3h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="status" data-i18n="statusPrototype">Prototype</span></div>
+            <h3>SecretChat</h3>
+            <p data-i18n="secretChatDesc">A modular chat application project with separate client, server and cryptography components. The codebase is evolving and has not been represented as independently security-audited.</p>
+            <div class="tags"><span class="tag">Flutter</span><span class="tag">TypeScript</span><span class="tag">Cryptography</span><span class="tag">Backend</span></div>
+            <a class="project-link" href="https://github.com/sadat113/SecretChat" target="_blank" rel="noopener noreferrer"><span data-i18n="viewRepository">View repository</span><span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="panel project-card" data-category="automation">
+            <div class="project-top"><span class="project-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 7h10v10H7zM4 10V5h5m6 0h5v5m0 4v5h-5m-6 0H4v-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="status" data-i18n="statusProject">Project</span></div>
+            <h3>Telegram Video Downloader Bot</h3>
+            <p data-i18n="telegramDesc">A Telegram bot project with a Python application and Cloudflare Worker components, including environment-based secrets and protected administrative endpoints.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Telegram Bot API</span><span class="tag">Cloudflare Workers</span></div>
+            <a class="project-link" href="https://github.com/sadat113/telegram-video-downloader-bot" target="_blank" rel="noopener noreferrer"><span data-i18n="viewRepository">View repository</span><span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="panel project-card" data-category="research">
+            <div class="project-top"><span class="project-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="status" data-i18n="statusExperimental">Experimental</span></div>
+            <h3>Simorgh v3 · ALI</h3>
+            <p data-i18n="simorghDesc">A personal desktop AI-assistant R&D project focused on a modular architecture: interface, agents, orchestration, memory, multimodal features and tool integrations.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">PyQt6</span><span class="tag">AI Agents</span><span class="tag">FastAPI</span></div>
+            <span class="project-link muted-link" data-i18n="privateProject">Personal R&D · Repository not linked</span>
+          </article>
+          <article class="panel project-card" data-category="research">
+            <div class="project-top"><span class="project-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18.5 9 13l3 2.5 8-9M15 6.5h5v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="status" data-i18n="statusExperimental">Experimental</span></div>
+            <h3>Deno Exit Node</h3>
+            <p data-i18n="exitNodeDesc">A small server-side networking experiment that reads its shared secret from environment configuration and fails closed when the secret is missing.</p>
+            <div class="tags"><span class="tag">Deno</span><span class="tag">TypeScript</span><span class="tag">Networking</span><span class="tag">Security</span></div>
+            <a class="project-link" href="https://github.com/sadat113/sadat" target="_blank" rel="noopener noreferrer"><span data-i18n="viewRepository">View repository</span><span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="panel project-card" data-category="research">
+            <div class="project-top"><span class="project-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 7v5c0 4.5 3.2 7.5 8 9 4.8-1.5 8-4.5 8-9V7l-8-4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="status" data-i18n="statusFork">Fork · Attribution</span></div>
+            <h3>MasterHttpRelayVPN-RUST</h3>
+            <p data-i18n="forkDesc">A repository I have forked for exploration and experimentation. It is clearly identified as a fork, not presented as an original project.</p>
+            <div class="tags"><span class="tag">Rust</span><span class="tag">Networking</span><span class="tag">Open source</span></div>
+            <a class="project-link" href="https://github.com/sadat113/MasterHttpRelayVPN-RUST" target="_blank" rel="noopener noreferrer"><span data-i18n="viewFork">View fork</span><span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="shell">
+        <div class="section-head">
+          <div><p class="kicker" data-i18n="stackKicker">Tools I work with</p><h2 class="section-title" data-i18n="stackTitle">Technology & toolkit</h2></div>
+          <p class="section-sub" data-i18n="stackSub">A practical toolkit that keeps changing as I learn, experiment and build.</p>
+        </div>
+        <div class="stack-grid">
+          <div class="panel stack-card"><span class="stack-symbol">Py</span><strong>Python</strong><span data-i18n="stackPython">Backend · Automation · AI</span></div>
+          <div class="panel stack-card"><span class="stack-symbol">Fl</span><strong>Flutter / Dart</strong><span data-i18n="stackFlutter">Cross-platform apps</span></div>
+          <div class="panel stack-card"><span class="stack-symbol">TS</span><strong>TypeScript</strong><span data-i18n="stackTs">Services · Workers</span></div>
+          <div class="panel stack-card"><span class="stack-symbol">Rs</span><strong>Rust</strong><span data-i18n="stackRust">Exploration · Open source</span></div>
+          <div class="panel stack-card"><span class="stack-symbol">API</span><strong>FastAPI</strong><span data-i18n="stackFastapi">Web APIs · Integration</span></div>
+          <div class="panel stack-card"><span class="stack-symbol">CF</span><strong>Cloudflare</strong><span data-i18n="stackCloudflare">Workers · Edge services</span></div>
+          <div class="panel stack-card"><span class="stack-symbol">GH</span><strong>Git & GitHub</strong><span data-i18n="stackGithub">Version control · CI</span></div>
+          <div class="panel stack-card"><span class="stack-symbol">AI</span><strong>AI tooling</strong><span data-i18n="stackAi">Agents · APIs · Prototypes</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="focus">
+      <div class="shell">
+        <div class="section-head"><div><p class="kicker" data-i18n="focusKicker">What drives me</p><h2 class="section-title" data-i18n="focusTitle">Current learning direction</h2></div></div>
+        <div class="panel focus-panel">
+          <div>
+            <div class="focus-item"><span class="focus-icon">⌘</span><div><strong data-i18n="focusOneTitle">Software engineering</strong><span data-i18n="focusOneDesc">Clean architecture, testing, maintainability and CI/CD.</span></div></div>
+            <div class="focus-item"><span class="focus-icon">⌁</span><div><strong data-i18n="focusTwoTitle">AI & intelligent tools</strong><span data-i18n="focusTwoDesc">Agent workflows, useful automation and human-approved actions.</span></div></div>
+          </div>
+          <div>
+            <div class="focus-item"><span class="focus-icon">◇</span><div><strong data-i18n="focusThreeTitle">Systems & networking</strong><span data-i18n="focusThreeDesc">Understanding services, protocols, reliability and secure configuration.</span></div></div>
+            <div class="focus-item"><span class="focus-icon">∑</span><div><strong data-i18n="focusFourTitle">Computer Science foundations</strong><span data-i18n="focusFourDesc">Algorithms, data structures, mathematics and computer systems.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="shell">
+        <div class="panel contact-panel">
+          <div><h2 data-i18n="contactTitle">Have an interesting idea?</h2><p data-i18n="contactCopy">I'm always interested in thoughtful collaboration, useful open-source projects and conversations about engineering.</p></div>
+          <a class="btn btn-primary" href="https://github.com/sadat113" target="_blank" rel="noopener noreferrer"><span data-i18n="connectGithub">Connect on GitHub</span><span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-row">
+      <span>© <span id="year"></span> Seyed Hadi. <span data-i18n="footerText">Built with curiosity and code.</span></span>
+      <div class="footer-links"><a href="https://github.com/sadat113" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#home" data-i18n="backTop">Back to top ↑</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        navAbout:"About",navProjects:"Projects",navStack:"Tech stack",navContact:"Contact",
+        eyebrow:"Computer Science · Software Development",heroLine1:"Building ideas",heroLine2:"into useful software.",
+        heroCopy:'I\'m <strong>Seyed Hadi</strong>, a Computer Science student interested in software engineering, automation, AI-powered tools and building practical products. This is a snapshot of what I\'m learning and creating.',
+        exploreProjects:"Explore projects",githubProfile:"GitHub profile",profileRole:"Computer Science Student · Developer",basedOn:"Based in",locationValue:"Tehran, Iran",githubHandle:"GitHub",mainFocus:"Main focus",focusValue:"Building & learning",
+        aboutKicker:"A little about me",aboutTitle:"Curious by nature. Practical by design.",aboutSub:"I enjoy understanding how systems work, then turning that understanding into small, useful and maintainable software.",
+        aboutP1:"I'm an undergraduate Computer Science student exploring the connection between theory and real-world engineering. My interests include backend development, application architecture, automation, AI agents and networked systems.",
+        aboutP2:"I learn by building: testing ideas, reading source code, improving designs and documenting what still needs verification. I value clear architecture, security-conscious defaults and honest project status over impressive claims.",
+        factStudy:"Education",factStudyValue:"BSc · Computer Science",factRole:"Role",factRoleValue:"Student Developer",factInterests:"Interests",factInterestsValue:"AI · Systems · Backend",factApproach:"Approach",factApproachValue:"Build · Test · Improve",
+        projectsKicker:"Selected work",projectsTitle:"Projects & experiments",filterAll:"All",filterApps:"Apps",filterAutomation:"Automation",filterResearch:"R&D",statusPrototype:"Prototype",statusProject:"Project",statusExperimental:"Experimental",statusFork:"Fork · Attribution",viewRepository:"View repository",viewFork:"View fork",privateProject:"Personal R&D · Repository not linked",
+        secretPlayDesc:"A messaging-focused app prototype exploring ephemeral interactions, animated content and a relay-based backend architecture. Security and device behavior still require independent verification.",
+        secretChatDesc:"A modular chat application project with separate client, server and cryptography components. The codebase is evolving and has not been represented as independently security-audited.",
+        telegramDesc:"A Telegram bot project with a Python application and Cloudflare Worker components, including environment-based secrets and protected administrative endpoints.",
+        simorghDesc:"A personal desktop AI-assistant R&D project focused on a modular architecture: interface, agents, orchestration, memory, multimodal features and tool integrations.",
+        exitNodeDesc:"A small server-side networking experiment that reads its shared secret from environment configuration and fails closed when the secret is missing.",
+        forkDesc:"A repository I have forked for exploration and experimentation. It is clearly identified as a fork, not presented as an original project.",
+        stackKicker:"Tools I work with",stackTitle:"Technology & toolkit",stackSub:"A practical toolkit that keeps changing as I learn, experiment and build.",
+        stackPython:"Backend · Automation · AI",stackFlutter:"Cross-platform apps",stackTs:"Services · Workers",stackRust:"Exploration · Open source",stackFastapi:"Web APIs · Integration",stackCloudflare:"Workers · Edge services",stackGithub:"Version control · CI",stackAi:"Agents · APIs · Prototypes",
+        focusKicker:"What drives me",focusTitle:"Current learning direction",focusOneTitle:"Software engineering",focusOneDesc:"Clean architecture, testing, maintainability and CI/CD.",focusTwoTitle:"AI & intelligent tools",focusTwoDesc:"Agent workflows, useful automation and human-approved actions.",focusThreeTitle:"Systems & networking",focusThreeDesc:"Understanding services, protocols, reliability and secure configuration.",focusFourTitle:"Computer Science foundations",focusFourDesc:"Algorithms, data structures, mathematics and computer systems.",
+        contactTitle:"Have an interesting idea?",contactCopy:"I'm always interested in thoughtful collaboration, useful open-source projects and conversations about engineering.",connectGithub:"Connect on GitHub",footerText:"Built with curiosity and code.",backTop:"Back to top ↑"
+      },
+      fa: {
+        navAbout:"درباره من",navProjects:"پروژه‌ها",navStack:"فناوری‌ها",navContact:"ارتباط",
+        eyebrow:"علوم کامپیوتر · توسعه نرم‌افزار",heroLine1:"تبدیل ایده‌ها",heroLine2:"به نرم‌افزارهای کاربردی.",
+        heroCopy:'من <strong>سید هادی</strong>، دانشجوی علوم کامپیوتر هستم و به مهندسی نرم‌افزار، اتوماسیون، ابزارهای مبتنی بر هوش مصنوعی و ساخت محصولات کاربردی علاقه دارم. این صفحه خلاصه‌ای از چیزهایی است که یاد می‌گیرم و می‌سازم.',
+        exploreProjects:"مشاهده پروژه‌ها",githubProfile:"پروفایل گیت‌هاب",profileRole:"دانشجوی علوم کامپیوتر · توسعه‌دهنده",basedOn:"محل فعالیت",locationValue:"تهران، ایران",githubHandle:"گیت‌هاب",mainFocus:"تمرکز اصلی",focusValue:"یادگیری و ساختن",
+        aboutKicker:"کمی درباره من",aboutTitle:"کنجکاو در یادگیری؛ عمل‌گرا در ساختن.",aboutSub:"دوست دارم سازوکار سیستم‌ها را بفهمم و این شناخت را به نرم‌افزارهایی کوچک، کاربردی و قابل نگهداری تبدیل کنم.",
+        aboutP1:"دانشجوی کارشناسی علوم کامپیوتر هستم و به ارتباط میان مبانی نظری و مهندسی دنیای واقعی علاقه دارم. توسعه بک‌اند، معماری نرم‌افزار، اتوماسیون، عامل‌های هوش مصنوعی و سیستم‌های شبکه‌ای از حوزه‌های مورد علاقه من هستند.",
+        aboutP2:"با ساختن یاد می‌گیرم: ایده‌ها را آزمایش می‌کنم، کدها را می‌خوانم، طراحی‌ها را بهبود می‌دهم و مواردی را که هنوز نیاز به بررسی دارند مستند می‌کنم. معماری شفاف، تنظیمات امن و بیان صادقانه وضعیت پروژه‌ها برایم مهم‌تر از ادعاهای بزرگ است.",
+        factStudy:"تحصیلات",factStudyValue:"کارشناسی · علوم کامپیوتر",factRole:"نقش",factRoleValue:"دانشجو و توسعه‌دهنده",factInterests:"علاقه‌مندی‌ها",factInterestsValue:"هوش مصنوعی · سیستم‌ها · بک‌اند",factApproach:"روش کار",factApproachValue:"ساختن · آزمودن · بهبود",
+        projectsKicker:"بخشی از کارها",projectsTitle:"پروژه‌ها و تجربه‌ها",filterAll:"همه",filterApps:"اپلیکیشن‌ها",filterAutomation:"اتوماسیون",filterResearch:"تحقیق و توسعه",statusPrototype:"نمونه اولیه",statusProject:"پروژه",statusExperimental:"آزمایشی",statusFork:"فورک · با ذکر منبع",viewRepository:"مشاهده مخزن",viewFork:"مشاهده فورک",privateProject:"تحقیق شخصی · لینک عمومی ندارد",
+        secretPlayDesc:"نمونه اولیه یک اپلیکیشن پیام‌رسان با تمرکز بر تعاملات موقت، محتوای متحرک و معماری بک‌اند مبتنی بر Relay. امنیت و رفتار آن روی دستگاه‌های واقعی هنوز به بررسی مستقل نیاز دارد.",
+        secretChatDesc:"پروژه پیام‌رسان ماژولار با بخش‌های مجزای کلاینت، سرور و رمزنگاری. کد پروژه در حال توسعه است و نباید آن را ممیزی امنیتی مستقل‌شده تلقی کرد.",
+        telegramDesc:"پروژه ربات تلگرام با برنامه پایتون و اجزای Cloudflare Worker؛ شامل نگهداری امن تنظیمات محرمانه در متغیرهای محیطی و محافظت از مسیرهای مدیریتی.",
+        simorghDesc:"پروژه تحقیق‌وتوسعه دستیار هوش مصنوعی دسکتاپ با معماری ماژولار شامل رابط کاربری، عامل‌ها، ارکستریشن، حافظه، قابلیت‌های چندرسانه‌ای و اتصال ابزارها.",
+        exitNodeDesc:"آزمایش کوچک شبکه در سمت سرور که کلید مشترک را از تنظیمات محیطی می‌خواند و در صورت نبودن کلید، درخواست‌ها را رد می‌کند.",
+        forkDesc:"مخزنی که برای بررسی و آزمایش فورک کرده‌ام. این مخزن به‌روشنی به‌عنوان فورک معرفی شده و پروژه اصلی من محسوب نمی‌شود.",
+        stackKicker:"ابزارهایی که استفاده می‌کنم",stackTitle:"فناوری‌ها و ابزارها",stackSub:"مجموعه ابزارهای من با یادگیری، آزمایش و ساخت پروژه‌های جدید تغییر می‌کند.",
+        stackPython:"بک‌اند · اتوماسیون · هوش مصنوعی",stackFlutter:"اپلیکیشن چندسکویی",stackTs:"سرویس‌ها · ورکرها",stackRust:"آزمایش · متن‌باز",stackFastapi:"وب‌ API · یکپارچه‌سازی",stackCloudflare:"ورکرها · سرویس‌های لبه",stackGithub:"کنترل نسخه · CI",stackAi:"عامل‌ها · APIها · نمونه‌ها",
+        focusKicker:"مسیر مورد علاقه من",focusTitle:"جهت‌گیری فعلی یادگیری",focusOneTitle:"مهندسی نرم‌افزار",focusOneDesc:"معماری تمیز، تست، نگهداشت‌پذیری و CI/CD.",focusTwoTitle:"هوش مصنوعی و ابزارهای هوشمند",focusTwoDesc:"گردش‌کار عامل‌ها، اتوماسیون مفید و اجرای عملیات با تأیید انسان.",focusThreeTitle:"سیستم‌ها و شبکه",focusThreeDesc:"شناخت سرویس‌ها، پروتکل‌ها، پایداری و پیکربندی امن.",focusFourTitle:"مبانی علوم کامپیوتر",focusFourDesc:"الگوریتم‌ها، ساختمان داده، ریاضیات و سیستم‌های کامپیوتری.",
+        contactTitle:"ایده جالبی در ذهن داری؟",contactCopy:"به همکاری فکری، پروژه‌های متن‌باز کاربردی و گفت‌وگو درباره مهندسی نرم‌افزار علاقه‌مندم.",connectGithub:"ارتباط از طریق گیت‌هاب",footerText:"ساخته‌شده با کنجکاوی و کدنویسی.",backTop:"بازگشت به بالا ↑"
+      }
+    };
+
+    const langToggle = document.getElementById('langToggle');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === 'fa' ? 'fa' : 'en';
+      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach((node) => {
+        const value = translations[lang][node.dataset.i18n];
+        if (typeof value === 'string') node.innerHTML = value;
+      });
+      langToggle.textContent = lang === 'en' ? 'فارسی' : 'English';
+      langToggle.setAttribute('aria-label', lang === 'en' ? 'Switch to Persian' : 'تغییر زبان به انگلیسی');
+      document.title = lang === 'fa' ? 'سید هادی | نمونه‌کارهای برنامه‌نویسی' : 'Seyed Hadi | Developer Portfolio';
+      document.querySelector('meta[name="description"]').content = lang === 'fa'
+        ? 'سید هادی، دانشجوی علوم کامپیوتر و توسعه‌دهنده نرم‌افزار؛ پروژه‌ها، مهارت‌ها و علایق فنی.'
+        : 'Seyed Hadi — Computer Science student and software developer. Selected projects in Python, Flutter, TypeScript, automation and AI tooling.';
+    }
+
+    langToggle.addEventListener('click', () => setLanguage(currentLang === 'en' ? 'fa' : 'en'));
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+    document.querySelectorAll('.filter').forEach((button) => button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      document.querySelectorAll('.filter').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      document.querySelectorAll('.project-card').forEach((card) => {
+        card.hidden = filter !== 'all' && card.dataset.category !== filter;
+      });
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
